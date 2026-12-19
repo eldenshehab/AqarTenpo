@@ -628,7 +628,11 @@ export function PropertyDetail({ id }: { id: string }) {
   const isAdmin = Boolean(user?.isAdmin);
   const managed = isManaged(p);
   const waText = encodeURIComponent(`${t('مرحباً، أستفسر عن العقار', 'Hi, I am interested in')}: ${p.title} (AqarTenpo #${p.id})`);
-  const contactPhone = managed ? PLATFORM_PHONE : p.phone;
+  /* رقم التواصل: إعلانات تينبو المُدارة → رقم المنصة. إعلان حقيقي من الداتابيز من غير رقم
+     صاحبه → رقم المنصة كمان. إعلان ببيانات عرض (رقم وهمي 2010000000xx) → مفيش تواصل خالص. */
+  const ownerPhone = String(p.phone || '').replace(/\D/g, '');
+  const demoPhone = /^2010000000\d{2}$/.test(ownerPhone);
+  const contactPhone = managed ? PLATFORM_PHONE : demoPhone ? '' : isRealPhone(ownerPhone) ? ownerPhone : PLATFORM_PHONE;
   const contactReady = isRealPhone(contactPhone);
   const similar = listings.filter(x => x.type === p.type && x.id !== p.id && !x.assignment).slice(0, 3);
   const loc = p.locationArea || (lang === 'ar' ? p.city : p.cityEn);
