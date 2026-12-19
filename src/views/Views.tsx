@@ -631,7 +631,8 @@ export function PropertyDetail({ id }: { id: string }) {
   /* رقم التواصل: إعلانات تينبو المُدارة → رقم المنصة. إعلان حقيقي من الداتابيز من غير رقم
      صاحبه → رقم المنصة كمان. إعلان ببيانات عرض (رقم وهمي 2010000000xx) → مفيش تواصل خالص. */
   const ownerPhone = String(p.phone || '').replace(/\D/g, '');
-  const demoPhone = /^2010000000\d{2}$/.test(ownerPhone);
+  /* إعلانات العرض عندها أرقام 2010000000xx ومعرّفات رقمية قصيرة؛ إعلانات الداتابيز معرّفاتها UUID */
+  const demoPhone = /^2010000000\d{2}$/.test(ownerPhone) && /^\d{1,4}$/.test(String(p.id));
   const contactPhone = managed ? PLATFORM_PHONE : demoPhone ? '' : isRealPhone(ownerPhone) ? ownerPhone : PLATFORM_PHONE;
   const contactReady = isRealPhone(contactPhone);
   const similar = listings.filter(x => x.type === p.type && x.id !== p.id && !x.assignment).slice(0, 3);
