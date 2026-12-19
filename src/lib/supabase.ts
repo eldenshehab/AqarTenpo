@@ -28,14 +28,15 @@ function captureOAuthError(): string {
   const message = fromHash || fromSearch;
   if (!message) return '';
 
-  let back = '#/';
+  let back = '/';
   try {
-    back = sessionStorage.getItem(OAUTH_RETURN_KEY) || '#/';
+    back = sessionStorage.getItem(OAUTH_RETURN_KEY) || '/';
     sessionStorage.removeItem(OAUTH_RETURN_KEY);
   } catch {
     /* storage unavailable */
   }
-  window.history.replaceState(null, '', window.location.pathname + back);
+  const target = back.startsWith('#/') ? back.slice(1) : back.startsWith('/') ? back : '/' + back;
+  window.history.replaceState(null, '', target || '/');
   return message;
 }
 

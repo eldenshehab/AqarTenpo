@@ -157,6 +157,26 @@ async function cloudUser(authUser: SupabaseAuthUser): Promise<User> {
 }
 
 /* بعد عودة المستخدم من تسجيل الدخول بـ Google، إعادة التوجيه للصفحة التي كان يتصفحها */
+/* المسار الحالي: مسارات حقيقية (History API) مع دعم روابط الهاش القديمة #/... */
+export function currentRoute(): string {
+  if (typeof location === 'undefined') return '/';
+  if (location.hash.startsWith('#/')) return location.hash.slice(1);
+  const here = location.pathname + location.search;
+  return here && here !== '/' ? here : '/';
+}
+
+/* تحويل أي رابط قديم بالهاش إلى مسار حقيقي، مرة واحدة عند الفتح */
+export function migrateLegacyHash() {
+  if (typeof location === 'undefined') return;
+  if (!location.hash.startsWith('#/')) return;
+  const target = location.hash.slice(1);
+  try {
+    history.replaceState(null, '', target);
+  } catch {
+    location.hash = '';
+  }
+}
+
 function restoreAfterOAuth() {
   let back: string | null = null;
   try {
@@ -165,8 +185,16 @@ function restoreAfterOAuth() {
   } catch {
     /* storage unavailable */
   }
-  if (back && back.startsWith('#/') && location.hash !== back) {
-    location.hash = back;
+  if (back) {
+    const target = back.startsWith('#/') ? back.slice(1) : back;
+    if (target && target !== currentRoute()) {
+      try {
+        history.replaceState(null, '', target);
+        dispatchEvent(new PopStateEvent('popstate'));
+      } catch {
+        location.hash = '#' + target;
+      }
+    }
   }
 }
 
@@ -532,7 +560,7 @@ export const api = {
     if (!isSupabaseConfigured || !supabase) {
       throw new Error('GOOGLE_REQUIRES_SUPABASE');
     }
-    const here = location.hash.startsWith('#/') ? location.hash : '#/';
+    const here = currentRoute();
     try {
       sessionStorage.setItem(OAUTH_RETURN_KEY, here);
     } catch {
@@ -616,7 +644,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [compare, setCompare] = useState<string[]>([]);
   const [authOpen, setAuthOpen] = useState<false | 'login' | 'signup'>(false);
   const [listings, setListings] = useState<Property[]>([...PROPERTIES, ...EXTRA_LISTINGS].map(present));
-  const [route, setRoute] = useState(location.hash.slice(1) || '/');
+  const [route, setRoute] = useState(currentRoute());
 
   const refresh = () => {
     api.listings()
@@ -661,15 +689,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     refresh();
-    const hash = () => {
-      setRoute(location.hash.slice(1) || '/');
+    migrateLegacyHash();
+    const onRoute = () => {
+      setRoute(currentRoute());
       scrollTo({ top: 0 });
     };
     // أقل تكرارًا + لا نطلب تحديثًا والصفحة في الخلفية (يخفف الحمل مع كثرة المستخدمين)
     const timer = window.setInterval(() => { if (!document.hidden) refresh(); }, 180_000);
-    addEventListener('hashchange', hash);
+    addEventListener('popstate', onRoute);
+    addEventListener('hashchange', onRoute);
     return () => {
-      removeEventListener('hashchange', hash);
+      removeEventListener('popstate', onRoute);
+      removeEventListener('hashchange', onRoute);
       clearInterval(timer);
     };
   }, []);
@@ -774,7 +805,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     clearAuthNotice: () => setAuthNotice(''),
     route,
     go: r => {
-      location.hash = r;
+      const target = r.startsWith('/') ? r : '/' + r;
+      try {
+        if (currentRoute() !== target) history.pushState(null, '', target);
+      } catch {
+        location.hash = '#' + target;
+      }
+      setRoute(target);
+      scrollTo({ top: 0 });
     },
   };
 

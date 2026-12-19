@@ -5,6 +5,12 @@ import type { Property } from './data';
 export const PLATFORM_PHONE = String(import.meta.env.VITE_PLATFORM_PHONE || '201000000000').replace(/\D/g, '');
 export const PLATFORM_PHONE_DISPLAY = `+${PLATFORM_PHONE}`;
 
+/* هل الرقم مضبوط فعلاً؟ الرقم التجريبي 201000000000 معناه إن الزرار مش جاهز بعد. */
+export const PLATFORM_PHONE_READY = PLATFORM_PHONE !== '201000000000' && PLATFORM_PHONE.length >= 10;
+
+/* إيميل التواصل: يتغير من إعدادات Vercel من غير تعديل كود. */
+export const CONTACT_EMAIL = String(import.meta.env.VITE_CONTACT_EMAIL || 'info@aqartenpo.com').trim();
+
 /* Managed listings: AqarTenpo publishes them and talks to buyers. The owner's number stays
    private and only the admin can read it. Every other listing shows its owner's number. */
 export const isManaged = (p: Pick<Property, 'assignment' | 'mode'>) => Boolean(p.assignment) || p.mode === 'brokerage';

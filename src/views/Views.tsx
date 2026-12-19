@@ -148,6 +148,14 @@ function SectionHead({ no, kicker, title, action, onAction }: { no: string; kick
   );
 }
 
+/* صور الواجهة مختارة وثابتة: أول انطباع ما يبقى صورة إعلان ضعيفة (زي صورة عداد الكهرباء) */
+const HERO_PHOTOS = [
+  'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=70',
+  'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=70',
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=70',
+  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=70',
+];
+
 /* ---------- HOME ---------- */
 export function Home() {
   const { t, go, listings, lang } = useApp();
@@ -156,7 +164,7 @@ export function Home() {
 
   const asg = listings.find(p => p.assignment);
   const govs = ALL_LOCATIONS.filter(l => l.kind === 'gov');
-  const photos = listings.slice(0, 4).map(p => p.images[0]);
+  const photos = HERO_PHOTOS;
 
   return (
     <>

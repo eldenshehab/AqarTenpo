@@ -30,7 +30,7 @@ export class ErrorBoundary extends Component<Props, State> {
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             <button onClick={() => this.setState({ error: null })} className="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white">حاول مرة أخرى</button>
-            <button onClick={() => { location.hash = '/'; this.setState({ error: null }); }} className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-800">الرئيسية</button>
+            <button onClick={() => { window.location.assign("/"); }} className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-800">الرئيسية</button>
             <button onClick={() => location.reload()} className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-800">تحديث الصفحة</button>
           </div>
         </div>

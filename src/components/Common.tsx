@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useApp } from '../store';
 import { fmt, TYPES, type Property } from '../data';
 import { currencyOf } from '../catalog';
-import { PLATFORM_PHONE_DISPLAY } from '../config';
+import { CONTACT_EMAIL, PLATFORM_PHONE, PLATFORM_PHONE_DISPLAY, PLATFORM_PHONE_READY } from '../config';
 import { BrandMark } from './BrandMark';
 
 export function PropertyImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
@@ -317,32 +317,47 @@ export function Footer() {
               {[
                 ['/browse', t('تصفح العقارات', 'All properties')],
                 ['/market', t('مركز السوق', 'Market desk')],
-                ['/areas', t('التجمع وأكتوبر', 'New Cairo & October')],
+                ['/areas', t('المناطق', 'Areas')],
+                ['/area/new-cairo', t('التجمع والقاهرة الجديدة', 'New Cairo')],
+                ['/area/october', t('6 أكتوبر والشيخ زايد', '6th of October')],
                 ['/assistant', t('المساعد العقاري', 'Assistant')],
                 ['/brokers', t('الوسطاء', 'Brokers')],
                 ['/network', t('تعاون الوسطاء', 'Broker network')],
               ].map(([h, l]) => (
-                <button key={h} onClick={() => go(h)} className="block text-xs font-semibold text-slate-600 hover:text-blue-600">
+                <a key={h} href={h} onClick={e => { e.preventDefault(); go(h); }} className="block text-xs font-semibold text-slate-600 hover:text-blue-600">
                   {l}
-                </button>
+                </a>
               ))}
             </div>
           </div>
           <div>
             <h4 className="mb-4 text-xs font-extrabold uppercase tracking-widest text-slate-400">{t('للبائعين', 'Sellers')}</h4>
             <div className="space-y-2.5">
-              <button onClick={() => go('/sell')} className="block text-xs font-semibold text-slate-600 hover:text-blue-600">
+              <a href="/sell" onClick={e => { e.preventDefault(); go('/sell'); }} className="block text-xs font-semibold text-slate-600 hover:text-blue-600">
                 {t('أضف عقارك مجاناً', 'List for free')}
-              </button>
-              <button onClick={() => go('/assignments')} className="block text-xs font-semibold text-slate-600 hover:text-blue-600">
+              </a>
+              <a href="/assignments" onClick={e => { e.preventDefault(); go('/assignments'); }} className="block text-xs font-semibold text-slate-600 hover:text-blue-600">
                 {t('الوساطة الحصرية 1.5%', 'Exclusive brokerage 1.5%')}
-              </button>
+              </a>
             </div>
           </div>
           <div>
             <h4 className="mb-4 text-xs font-extrabold uppercase tracking-widest text-slate-400">{t('تواصل', 'Contact')}</h4>
-            <p className="text-xs text-slate-600">info@aqartenpo.com</p>
-            <p className="mt-1 text-xs text-slate-600" dir="ltr">{PLATFORM_PHONE_DISPLAY}</p>
+            <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className="block text-xs font-semibold text-slate-600 hover:text-blue-600">
+              {CONTACT_EMAIL}
+            </a>
+            {PLATFORM_PHONE_READY ? (
+              <>
+                <a href={`tel:+${PLATFORM_PHONE}`} dir="ltr" className="mt-1.5 block text-xs font-black text-slate-800 hover:text-blue-600">
+                  {PLATFORM_PHONE_DISPLAY}
+                </a>
+                <a href={`https://wa.me/${PLATFORM_PHONE}`} className="mt-1 inline-block text-xs font-semibold text-emerald-700 hover:text-emerald-800">
+                  {t('كلمنا على واتساب', 'Chat on WhatsApp')}
+                </a>
+              </>
+            ) : (
+              <p className="mt-1 text-xs text-slate-600" dir="ltr">{PLATFORM_PHONE_DISPLAY}</p>
+            )}
           </div>
         </div>
 
