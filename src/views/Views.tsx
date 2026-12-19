@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useApp } from '../store';
-import { PLATFORM_PHONE, PLATFORM_PHONE_DISPLAY, isManaged, isOwnerOf } from '../config';
+import { PLATFORM_PHONE, PLATFORM_PHONE_DISPLAY, isManaged, isOwnerOf, isRealPhone } from '../config';
 import { fmt, type Property } from '../data';
 import { TAXONOMY, currencyOf, listingCategory, listingSubtype } from '../catalog';
 import { TrustBadges, ReportButton } from '../components/TrustBar';
@@ -629,6 +629,7 @@ export function PropertyDetail({ id }: { id: string }) {
   const managed = isManaged(p);
   const waText = encodeURIComponent(`${t('مرحباً، أستفسر عن العقار', 'Hi, I am interested in')}: ${p.title} (AqarTenpo #${p.id})`);
   const contactPhone = managed ? PLATFORM_PHONE : p.phone;
+  const contactReady = isRealPhone(contactPhone);
   const similar = listings.filter(x => x.type === p.type && x.id !== p.id && !x.assignment).slice(0, 3);
   const loc = p.locationArea || (lang === 'ar' ? p.city : p.cityEn);
   const projectDrawings = p.projectDrawings || [];
@@ -763,12 +764,18 @@ export function PropertyDetail({ id }: { id: string }) {
                 : t('الرد خلال ساعات العمل', 'Replies during business hours')}
             </p>
             <div className="space-y-2.5">
-              {phoneShown || isOwner || isAdmin ? (
+              {!contactReady && (
+                <p className="rounded-2xl bg-slate-50 px-4 py-3 text-xs font-bold leading-5 text-slate-500 ring-1 ring-slate-200">
+                  {t('التواصل على هذا الإعلان غير متاح حالياً.', 'Contact is not available on this listing right now.')}
+                </p>
+              )}
+              {contactReady && (phoneShown || isOwner || isAdmin) && (
                 <a href={`tel:+${contactPhone}`} dir="ltr" className="flex items-center justify-center gap-2 rounded-full bg-slate-950 py-3 text-sm font-bold text-white hover:bg-slate-800">
                   <Phone size={16} />
-                  {contactPhone ? `+${contactPhone}` : t('الرقم غير متاح', 'Number unavailable')}
+                  {`+${contactPhone}`}
                 </a>
-              ) : (
+              )}
+              {contactReady && !phoneShown && !isOwner && !isAdmin && (
                 <button
                   onClick={() => { setPhoneShown(true); recordPhoneView(p.id); }}
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 py-3 text-sm font-bold text-white hover:bg-slate-800"
@@ -777,7 +784,7 @@ export function PropertyDetail({ id }: { id: string }) {
                   {t('عرض رقم الهاتف', 'Show phone number')}
                 </button>
               )}
-              {contactPhone && (
+              {contactReady && contactPhone && (
                 <a
                   onClick={() => { if (!isOwner && !isAdmin) recordPhoneView(p.id); }}
                   href={`https://wa.me/${contactPhone}?text=${waText}`}

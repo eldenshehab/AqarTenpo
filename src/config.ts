@@ -8,6 +8,12 @@ export const PLATFORM_PHONE_DISPLAY = `+${PLATFORM_PHONE}`;
 /* هل الرقم مضبوط فعلاً؟ الرقم التجريبي 201000000000 معناه إن الزرار مش جاهز بعد. */
 export const PLATFORM_PHONE_READY = PLATFORM_PHONE !== '201000000000' && PLATFORM_PHONE.length >= 10;
 
+/* رقم حقيقي فعلاً: مش الرقم التجريبي 2010000000xx اللي في بيانات العرض. */
+export const isRealPhone = (phone?: string) => {
+  const digits = String(phone || '').replace(/\D/g, '');
+  return digits.length >= 10 && !digits.startsWith('2010000000');
+};
+
 /* إيميل التواصل: يتغير من إعدادات Vercel من غير تعديل كود. */
 export const CONTACT_EMAIL = String(import.meta.env.VITE_CONTACT_EMAIL || 'info@aqartenpo.com').trim();
 
