@@ -190,7 +190,7 @@ export function Home() {
             </div>
             <span className="rise inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              {t('منصة عقارية رقمية · كل المحافظات والخليج', 'Digital real estate · All governorates & the Gulf')}
+              {t('منصة عقارية رقمية · محافظات مصر', 'Digital real estate · Egypt\u2019s governorates')}
             </span>
             <h1 className="rise mt-6 text-5xl font-black leading-[1.05] tracking-tight text-slate-950 md:text-7xl">
               {t('بيتك القادم', 'Your next home')}
@@ -211,7 +211,7 @@ export function Home() {
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-600">
               <span className="flex items-center gap-2">
                 <ShieldCheck size={16} className="text-emerald-600" />
-                {t('27 محافظة مغطاة', '27 governorates covered')}
+                {t('27 محافظة في البحث', '27 governorates in search')}
               </span>
               <span className="flex items-center gap-2">
                 <Box size={16} className="text-blue-600" />

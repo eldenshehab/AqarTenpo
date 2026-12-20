@@ -381,7 +381,7 @@ export function Footer() {
               {t('شروط الاستخدام', 'Terms of use')}
             </a>
           </div>
-          <p>{t('مصر · الخليج · العالم', 'Egypt · Gulf · World')}</p>
+          <p>{t('مصر', 'Egypt')}</p>
         </div>
       </div>
     </footer>
