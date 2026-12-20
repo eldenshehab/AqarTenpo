@@ -97,7 +97,7 @@ export function Brokers() {
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {BROKERS.map(b => (
           <button key={b.id} onClick={() => go('/broker/' + b.id)} className="rounded-[28px] bg-white p-5 text-start ring-1 ring-slate-200">
-            <img src={imgUrl(b.photo, 400)} alt="" loading="lazy" decoding="async" className="h-28 w-full rounded-2xl object-cover" />
+            <div className="grid h-28 w-full place-items-center rounded-2xl bg-slate-100 text-2xl font-black tracking-widest text-slate-400">{b.logo}</div>
             <p className="mt-3 text-lg font-black">{t(b.name, b.nameEn)}</p>
             <p className="text-xs text-slate-500">{b.office} · {b.city}</p>
             <p className="mt-2 text-xs font-bold text-blue-700">{listings.filter(p => p.brokerId === b.id).length} {t('إعلانات', 'listings')}</p>
@@ -150,7 +150,7 @@ export function BrokerPage({ id }: { id: string }) {
       )}
       <div className="mt-4 grid gap-4 lg:grid-cols-[300px_1fr]">
         <div className="rounded-3xl bg-white p-5 ring-1 ring-slate-200">
-          {b && <img src={imgUrl(b.photo, 500)} alt="" loading="lazy" decoding="async" className="h-40 w-full rounded-2xl object-cover" />}
+          {b && <div className="grid h-40 w-full place-items-center rounded-2xl bg-slate-100 text-3xl font-black tracking-widest text-slate-400">{b.logo}</div>}
           <p className="mt-3 font-black">{b?.office || user?.office}</p>
           <p className="text-sm text-slate-500">{b?.bio || user?.bio}</p>
           {!b && user?.phone && <p className="mt-2 text-xs" dir="ltr">{user.phone}</p>}
