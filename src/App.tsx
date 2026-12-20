@@ -12,6 +12,8 @@ const AssignmentDetail = lazy(() => import('./views/AssignmentDetail').then(m =>
 const PlatformRoute = lazy(() => import('./views/Platform').then(m => ({ default: m.PlatformRoute })));
 const Admin = lazy(() => import('./views/Admin'));
 const Status = lazy(() => import('./views/Status'));
+const Privacy = lazy(() => import('./views/Legal').then(m => ({ default: m.Privacy })));
+const Terms = lazy(() => import('./views/Legal').then(m => ({ default: m.Terms })));
 import { CloudBanner } from './components/CloudBanner';
 import { AuthNotice } from './components/AuthNotice';
 
@@ -55,6 +57,8 @@ function Router() {
   if (path === '/desk') return <PlatformRoute which="desk" />;
   if (path === '/admin') return <Admin />;
   if (path === '/status') return <Status />;
+  if (path === '/privacy') return <Privacy />;
+  if (path === '/terms') return <Terms />;
   return <Home />;
 }
 
