@@ -6,6 +6,7 @@ import { fmt } from '../data';
 import { AREAS, BROKERS, currencyOf, listingCategory, listingSubtype, marketRows, matchesParsed, parseRequest, TAXONOMY, type ParsedRequest } from '../catalog';
 import { addLead, readBox, writeBox, useBox, type CollabPost, type Lead, type SavedSearch } from '../localbox';
 import { PropertyCard } from '../components/Common';
+import { CONTACT_EMAIL, PLATFORM_PHONE } from '../config';
 
 function Page({ kicker, title, children }: { kicker: string; title: string; children: ReactNode }) {
   return <div className="mx-auto min-h-[70vh] max-w-7xl px-4 pb-20 pt-28 text-slate-800"><p className="text-xs font-extrabold uppercase tracking-[.2em] text-blue-700">{kicker}</p><h1 className="mt-2 text-4xl font-black tracking-tight text-slate-950">{title}</h1>{children}</div>;
@@ -78,8 +79,59 @@ export function Assistant() {
 }
 
 export function Brokers() {
-  const { t, go, listings } = useApp();
-  return <Page kicker={t('الوسطاء', 'Brokers')} title={t('صفحة احترافية لكل وسيط', 'A professional page for every broker')}><div className="mt-6 grid gap-4 md:grid-cols-3">{BROKERS.map(b => <button key={b.id} onClick={() => go('/broker/' + b.id)} className="rounded-[28px] bg-white p-5 text-start ring-1 ring-slate-200"><img src={imgUrl(b.photo, 400)} alt="" loading="lazy" decoding="async" className="h-28 w-full rounded-2xl object-cover" /><p className="mt-3 text-lg font-black">{t(b.name, b.nameEn)}</p><p className="text-xs text-slate-500">{b.office} · {b.city}</p><p className="mt-2 text-xs font-bold text-blue-700">{listings.filter(p => p.brokerId === b.id).length} {t('إعلانات', 'listings')}</p></button>)}</div><p className="mt-4 text-xs text-slate-500">{t('أدوات المتابعة المتقدمة وإدارة العملاء مرشحة لاشتراك مهني مدفوع لاحقاً، وليست مفعلة كخدمة مدفوعة الآن.', 'Advanced lead tools are planned as a future paid professional subscription and are not a paid service today.')}</p></Page>;
+  const { t, go, listings, setAuthOpen } = useApp();
+  const wa = `https://wa.me/${PLATFORM_PHONE}?text=${encodeURIComponent(t('عايز صفحة وسيط على عقار تينبو', 'I would like a broker page on AqarTenpo'))}`;
+  const steps: [string, string][] = [
+    [t('اعمل حساب جديد', 'Create an account'), t('اختار نوع الحساب «وسيط» واكتب اسم المكتب ورقم الرخصة.', 'Choose the «broker» account type and enter your office name and license number.')],
+    [t('ارفع إعلاناتك', 'Publish your listings'), t('الإعلانات بتظهر باسم المكتب، وبتتراجع قبل النشر زي أي إعلان تاني.', 'Your ads appear under the office name and are reviewed before publishing, like every other listing.')],
+    [t('صفحتك جاهزة', 'Your page is live'), t('صفحتك بتجمع إعلاناتك وطريقة التواصل، وبتفتح من لينك واحد تبعته لأي عميل.', 'Your page gathers your listings and contact details behind one link you can send to any client.')],
+  ];
+  return (
+    <Page kicker={t('الوسطاء', 'Brokers')} title={t('صفحة احترافية لكل وسيط', 'A professional page for every broker')}>
+      <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
+        {t(
+          'صفحة الوسيط بتجمع إعلاناته في مكان واحد، وبتقول اسم المكتب والمدينة وطريقة التواصل. الوسطاء اللي تحت نماذج توضيحية للشكل، ومش وسطاء حقيقيين على المنصة.',
+          'A broker page gathers a broker’s listings in one place and states the office name, the city and how to make contact. The profiles below are sample entries showing the layout; they are not real brokers on the platform.'
+        )}
+      </p>
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        {BROKERS.map(b => (
+          <button key={b.id} onClick={() => go('/broker/' + b.id)} className="rounded-[28px] bg-white p-5 text-start ring-1 ring-slate-200">
+            <img src={imgUrl(b.photo, 400)} alt="" loading="lazy" decoding="async" className="h-28 w-full rounded-2xl object-cover" />
+            <p className="mt-3 text-lg font-black">{t(b.name, b.nameEn)}</p>
+            <p className="text-xs text-slate-500">{b.office} · {b.city}</p>
+            <p className="mt-2 text-xs font-bold text-blue-700">{listings.filter(p => p.brokerId === b.id).length} {t('إعلانات', 'listings')}</p>
+            <span className="mt-3 inline-block rounded-full bg-amber-500 px-2.5 py-1 text-[10px] font-black text-white">{t('نموذج', 'Sample')}</span>
+          </button>
+        ))}
+      </div>
+
+      <h2 className="mt-10 text-2xl font-black text-slate-950">{t('إزاي تحصل على صفحتك', 'How to get your page')}</h2>
+      <div className="mt-4 grid gap-3 md:grid-cols-3">
+        {steps.map(([h, p], i) => (
+          <div key={h} className="rounded-3xl bg-white p-5 ring-1 ring-slate-200">
+            <p className="text-2xl font-black text-slate-200">0{i + 1}</p>
+            <h3 className="mt-2 font-black text-slate-950">{h}</h3>
+            <p className="mt-1 text-sm leading-6 text-slate-600">{p}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <button onClick={() => setAuthOpen('signup')} className="rounded-full bg-slate-950 px-5 py-3 text-sm font-bold text-white hover:bg-slate-800">
+          {t('سجل كوسيط', 'Sign up as a broker')}
+        </button>
+        <a href={wa} className="rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400">
+          {t('كلمنا على واتساب', 'Message us on WhatsApp')}
+        </a>
+        <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className="rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-700 ring-1 ring-slate-200 hover:ring-blue-300">
+          {CONTACT_EMAIL}
+        </a>
+      </div>
+
+      <p className="mt-4 text-xs text-slate-500">{t('أدوات المتابعة المتقدمة وإدارة العملاء مرشحة لاشتراك مهني مدفوع لاحقاً، وليست مفعلة كخدمة مدفوعة الآن.', 'Advanced lead tools are planned as a future paid professional subscription and are not a paid service today.')}</p>
+    </Page>
+  );
 }
 
 export function BrokerPage({ id }: { id: string }) {
@@ -88,7 +140,26 @@ export function BrokerPage({ id }: { id: string }) {
   const owned = listings.filter(p => p.brokerId === id || (user?.id === id && p.ownerId === id));
   if (!b && id !== user?.id) return <Page kicker="" title={t('الوسيط غير موجود', 'Broker not found')}><span /></Page>;
   const name = b ? t(b.name, b.nameEn) : user?.name || '';
-  return <Page kicker={t('ملف وسيط', 'Broker profile')} title={name}><div className="mt-4 grid gap-4 lg:grid-cols-[300px_1fr]"><div className="rounded-3xl bg-white p-5 ring-1 ring-slate-200">{b && <img src={imgUrl(b.photo, 500)} alt="" loading="lazy" decoding="async" className="h-40 w-full rounded-2xl object-cover" />}<p className="mt-3 font-black">{b?.office || user?.office}</p><p className="text-sm text-slate-500">{b?.bio || user?.bio}</p><p className="mt-2 text-xs" dir="ltr">{b?.phone}</p><p className="text-xs text-slate-500">{t('رخصة', 'License')}: {b?.license || user?.license}</p></div><div className="grid gap-4 md:grid-cols-2">{owned.map(p => <PropertyCard key={p.id} p={p} />)}</div></div></Page>;
+  /* الوسطاء المرفقين مع الموقع نماذج: مفيش أرقام ولا رخص حقيقية تتكتب عليهم. */
+  return (
+    <Page kicker={t('ملف وسيط', 'Broker profile')} title={name}>
+      {b && (
+        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-bold leading-6 text-amber-900">
+          {t('صفحة نموذجية للتوضيح: المكتب والبيانات هنا مش وسيط حقيقي على المنصة.', 'Sample profile for illustration: this office and its details are not a real broker on the platform.')}
+        </div>
+      )}
+      <div className="mt-4 grid gap-4 lg:grid-cols-[300px_1fr]">
+        <div className="rounded-3xl bg-white p-5 ring-1 ring-slate-200">
+          {b && <img src={imgUrl(b.photo, 500)} alt="" loading="lazy" decoding="async" className="h-40 w-full rounded-2xl object-cover" />}
+          <p className="mt-3 font-black">{b?.office || user?.office}</p>
+          <p className="text-sm text-slate-500">{b?.bio || user?.bio}</p>
+          {!b && user?.phone && <p className="mt-2 text-xs" dir="ltr">{user.phone}</p>}
+          {!b && user?.license && <p className="text-xs text-slate-500">{t('رخصة', 'License')}: {user.license}</p>}
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">{owned.map(p => <PropertyCard key={p.id} p={p} />)}</div>
+      </div>
+    </Page>
+  );
 }
 
 export function Network() {
@@ -96,14 +167,55 @@ export function Network() {
   const [posts, setPosts] = useBox<CollabPost[]>('at_collab', []);
   const [f, setF] = useState({ title: '', city: '6 أكتوبر', budget: '', commission: '50/50 بعد إتمام الصفقة', note: '' });
   const broker = user?.accountType === 'broker';
+  const wa = `https://wa.me/${PLATFORM_PHONE}?text=${encodeURIComponent(t('عندي طلب تعاون بين وسطاء على عقار تينبو', 'I have a broker collaboration request on AqarTenpo'))}`;
+  const rules: [typeof Users, string, string][] = [
+    [Users, t('تسجيل العميل', 'Client registration'), t('أول وسيط يسجل اسم العميل وطلبه يحتفظ بأولوية التعريف لمدة 30 يوماً.', 'The first broker to register the client keeps introduction priority for 30 days.')],
+    [Scale, t('العمولة', 'Commission'), t('نسبة المشاركة تُكتب قبل الرد، ولا تُستحق إلا بعد إتمام الصفقة.', 'The split is written before a response and is due only after completion.')],
+    [Handshake, t('منع النزاع', 'Dispute prevention'), t('الردود والعملاء محفوظون بتاريخ، والمنصة لا تفصل في نزاع قانوني خارج هذه القواعد.', 'Responses are time-stamped. The platform does not adjudicate a legal dispute beyond these rules.')],
+  ];
   return (
     <Page kicker={t('تعاون الوسطاء', 'Broker network')} title={t('مشتري عند وسيط، وعقار عند وسيط آخر', 'One broker has the buyer, another has the property')}>
-      <div className="mt-4 grid gap-3 md:grid-cols-3">{[[Users, t('تسجيل العميل', 'Client registration'), t('أول وسيط يسجل اسم العميل وطلبه يحتفظ بأولوية التعريف لمدة 30 يوماً.', 'The first broker to register the client keeps introduction priority for 30 days.')], [Scale, t('العمولة', 'Commission'), t('نسبة المشاركة تُكتب قبل الرد، ولا تُستحق إلا بعد إتمام الصفقة.', 'The split is written before a response and is due only after completion.')], [Handshake, t('منع النزاع', 'Dispute prevention'), t('الردود والعملاء محفوظون بتاريخ، والمنصة لا تفصل في نزاع قانوني خارج هذه القواعد.', 'Responses are time-stamped. The platform does not adjudicate a legal dispute beyond these rules.')]].map(([I, h, p]) => { const Ic = I as typeof Users; return <div key={String(h)} className="rounded-3xl bg-white p-4 ring-1 ring-slate-200"><Ic className="text-blue-700" /><h2 className="mt-2 font-black">{h as string}</h2><p className="mt-1 text-xs leading-5 text-slate-500">{p as string}</p></div>; })}</div>
+      <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
+        {t(
+          'وسيط عنده مشتري جاهز ووسيط تاني عنده الوحدة المناسبة: هنا بيتكتب الطلب ونسبة العمولة قبل أي رد، فاللي بيشارك يعرف نصيبه من الأول.',
+          'One broker has a ready buyer and another has the right unit: the request and the commission split are written here before any reply, so whoever joins knows their share from the start.'
+        )}
+      </p>
+
+      <div className="mt-4 grid gap-3 md:grid-cols-3">{rules.map(([I, h, p]) => { const Ic = I; return <div key={String(h)} className="rounded-3xl bg-white p-4 ring-1 ring-slate-200"><Ic className="text-blue-700" /><h2 className="mt-2 font-black">{h}</h2><p className="mt-1 text-xs leading-5 text-slate-500">{p}</p></div>; })}</div>
+
+      <div className="mt-5 rounded-3xl border border-slate-200 bg-white p-5">
+        <p className="text-xs font-extrabold uppercase tracking-widest text-slate-400">{t('مثال لطلب تعاون', 'Example request')}</p>
+        <p className="mt-2 text-base font-black text-slate-950">{t('مشتري يبحث عن دوبلكس 4 غرف في أكتوبر', 'Buyer looking for a 4-bedroom duplex in October')}</p>
+        <p className="mt-1 text-xs font-bold text-slate-500">{t('6 أكتوبر · ميزانية معلنة · عمولة 50/50 بعد إتمام الصفقة', '6th of October · stated budget · 50/50 split after completion')}</p>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          {t(
+            'الوسيط اللي عنده الوحدة بيرد بالعقار ونسبة العمولة المتفق عليها، والطلب والرد بيتسجلوا بتاريخ قبل أي كلام خارجي.',
+            'The broker who has the unit replies with the property and the agreed split, and the request and reply are recorded with a timestamp before anything is discussed elsewhere.'
+          )}
+        </p>
+      </div>
+
       {broker ? <form onSubmit={e => { e.preventDefault(); setPosts([{ id: 'cb' + Date.now(), brokerId: user!.id, brokerName: user!.office || user!.name, title: f.title, city: f.city, budget: +f.budget, currency: 'EGP', commission: f.commission, note: f.note, at: Date.now(), responses: [] }, ...posts]); setF({ ...f, title: '', note: '' }); }} className="mt-5 grid gap-2 rounded-3xl bg-white p-4 ring-1 ring-slate-200 md:grid-cols-2"><input required value={f.title} onChange={e => setF({ ...f, title: e.target.value })} placeholder={t('مثال: مشتري يبحث عن فيلا', 'Example: buyer seeking a villa')} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm md:col-span-2" /><input value={f.city} onChange={e => setF({ ...f, city: e.target.value })} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm" /><input required type="number" value={f.budget} onChange={e => setF({ ...f, budget: e.target.value })} placeholder={t('الميزانية', 'Budget')} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm" /><input value={f.commission} onChange={e => setF({ ...f, commission: e.target.value })} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm md:col-span-2" /><textarea value={f.note} onChange={e => setF({ ...f, note: e.target.value })} placeholder={t('تفاصيل الطلب', 'Request details')} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm md:col-span-2" /><button className="rounded-full bg-slate-950 py-3 text-sm font-bold text-white">{t('نشر طلب التعاون', 'Post collaboration request')}</button></form> : <button onClick={() => setAuthOpen('signup')} className="mt-5 rounded-full bg-slate-950 px-5 py-3 text-sm font-bold text-white">{t('سجل كوسيط للمشاركة', 'Register as a broker to participate')}</button>}
+
       <div className="mt-5 space-y-3">{posts.map(p => <CollabCard key={p.id} post={p} />)}</div>
+
+      <div className="mt-6 rounded-3xl bg-slate-50 p-5 ring-1 ring-slate-200">
+        <p className="text-sm leading-6 text-slate-600">
+          {t(
+            'في النسخة الحالية الطلبات اللي بتنشرها بتتحفظ على جهازك، والتنسيق الفعلي بين الوسطاء بيتم على واتساب أو التليفون. لو عايز تنشر طلب أو ترد على واحد، كلمنا ونوصّلك بالوسيط المناسب.',
+            'In this version the requests you post are saved on your own device, and the actual coordination between brokers happens over WhatsApp or the phone. To post a request or answer one, contact us and we will connect you with the right broker.'
+          )}
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <a href={wa} className="rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400">{t('كلمنا على واتساب', 'Message us on WhatsApp')}</a>
+          <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-slate-700 ring-1 ring-slate-200 hover:ring-blue-300">{CONTACT_EMAIL}</a>
+        </div>
+      </div>
     </Page>
   );
 }
+
 function CollabCard({ post }: { post: CollabPost }) {
   const { t, user } = useApp();
   const [posts, setPosts] = useBox<CollabPost[]>('at_collab', []);
