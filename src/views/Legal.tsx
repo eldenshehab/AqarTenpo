@@ -56,82 +56,98 @@ export function Privacy() {
         {t('آخر تحديث', 'Last updated')}: {t(UPDATED_AR, UPDATED_EN)}
       </p>
 
-      <Block title={t('مين المسؤول عن بياناتك', 'Who runs this platform')}>
+      <Block title={t('مين بيشغل المنصة', 'Who runs this platform')}>
         <p>
           {t(
-            'عقار تينبو منصة عقارية رقمية يديرها محمد شهاب من الإسكندرية، مصر. الصفحة دي بتشرح إيه البيانات اللي بنجمعها، وليه، وإزاي تقدر تطلب حذفها.',
-            'AqarTenpo is a digital real-estate platform operated by Mohamed Shehab from Alexandria, Egypt. This page explains what data we collect, why, and how you can ask for it to be deleted.'
+            'عقار تينبو منصة عقارية رقمية يديرها محمد شهاب من الإسكندرية، مصر. الصفحة دي مكتوبة من اللي الموقع بيعمله فعلاً، وبتقول إيه البيانات اللي بتتجمع وفين بتروح.',
+            'AqarTenpo is a digital real-estate platform operated by Mohamed Shehab from Alexandria, Egypt. This page is written from what the site actually does: what data it collects and where that data goes.'
           )}
         </p>
       </Block>
 
-      <Block title={t('البيانات اللي بنجمعها', 'What we collect')}>
+      <Block title={t('لما تعمل حساب', 'When you create an account')}>
         <ul className="list-disc space-y-1.5 ps-5">
-          <li>
-            {t(
-              'بيانات الحساب: الاسم والبريد الإلكتروني ورقم الموبايل اللي بتسجل بيهم.',
-              'Account details: the name, email address and mobile number you sign up with.'
-            )}
-          </li>
-          <li>
-            {t(
-              'لو سجلت بحساب جوجل، بناخد الاسم والبريد من جوجل وبس. مش بنوصل لكلمة سرك ولا لأي حاجة تانية في حسابك.',
-              'If you sign in with Google we receive your name and email only. We never see your password or anything else in your Google account.'
-            )}
-          </li>
-          <li>
-            {t(
-              'بيانات الإعلان: الوصف والسعر والمساحة والصور والموقع اللي بتكتبهم بنفسك، ورقم التواصل اللي تختار تعرضه.',
-              'Listing details: the description, price, size, photos and location you enter yourself, plus the contact number you choose to show.'
-            )}
-          </li>
-          <li>
-            {t(
-              'الاستفسارات: الرسائل اللي بتبعتهم من صفحة إعلان أو من صفحة وسيط، وبيانات حجز المعاينة.',
-              'Inquiries: messages you send from a listing or a broker page, and viewing-booking details.'
-            )}
-          </li>
-          <li>
-            {t(
-              'بيانات تقنية بسيطة: نوع المتصفح والجهاز، والصفحات اللي بتفتحها على الموقع، عشان نعرف نصلح اللي مش شغال.',
-              'Basic technical data: browser and device type, and the pages you open, so we can fix what is broken.'
-            )}
-          </li>
+          <li>{t('الاسم والبريد الإلكتروني وكلمة السر. كلمة السر محفوظة مشفّرة عند Supabase Auth، ومحدش في المنصة بيشوفها.', 'Your name, email address and password. The password is stored hashed by Supabase Auth and nobody on the platform can read it.')}</li>
+          <li>{t('رقم الموبايل لو كتبته، ونوع الحساب (فرد أو شركة).', 'Your mobile number if you enter it, and the account type (individual or company).')}</li>
+          <li>{t('لو سجلت كشركة أو مكتب: اسم الشركة أو المكتب، رقم السجل التجاري، رقم الرخصة، ونبذة.', 'If you sign up as a company or office: the company or office name, commercial registration number, license number and a short bio.')}</li>
+          <li>{t('لو دخلت بحساب جوجل: الاسم والبريد اللي جوجل بيبعتهم بس. مش بنشوف كلمة سرك ولا أي حاجة تانية في حسابك.', 'If you sign in with Google we receive only the name and email Google sends. We never see your password or anything else in your Google account.')}</li>
         </ul>
       </Block>
 
-      <Block title={t('فين بنحفظ البيانات', 'Where the data is stored')}>
+      <Block title={t('لما تنشر إعلان', 'When you publish a listing')}>
         <p>
           {t(
-            'قاعدة البيانات والصور محفوظين على Supabase، والموقع مستضاف على Vercel. الوصول لبيانات الحسابات محصور على إدارة المنصة.',
-            'The database and photos are stored on Supabase and the site is hosted on Vercel. Access to account data is limited to the platform operator.'
+            'بنحفظ العنوان والوصف والسعر والمساحة وعدد الغرف والموقع والصور، ورقم التواصل اللي تختار تعرضه. الصور بتترفع على مساحة تخزين Supabase وبتتقدّم من رابط عام على نفس الخدمة، يعني أي حد معاه رابط الصورة يقدر يشوفها.',
+            'We store the title, description, price, size, rooms, location and photos you enter, plus the contact number you choose to show. Photos are uploaded to Supabase storage and served from a public link on that service, so anyone with the photo link can open it.'
+          )}
+        </p>
+        <p>
+          {t(
+            'رقم تواصلك بيتحفظ في جدول منفصل عن الإعلان، وبيظهر للي يدوس «اظهر الرقم» على صفحة الإعلان، وكل كشف بيتحسب في عدّاد الإعلان.',
+            'Your contact number is kept in a table separate from the listing and is shown to whoever taps “show the number” on the listing page; each reveal is counted on the listing.'
           )}
         </p>
       </Block>
 
-      <Block title={t('ملفات المتصفح', 'Cookies and local storage')}>
+      <Block title={t('لما تبعت استفسار أو تحجز معاينة', 'When you send an inquiry or book a viewing')}>
         <p>
           {t(
-            'بنستخدم تخزين المتصفح (localStorage) عشان تسجيل الدخول يفضل مفتوح، والمفضلة، والبحث المحفوظ، ومقارنة العقارات. مش بنستخدم أدوات تتبع إعلانية من طرف تالت.',
-            'We use browser storage (localStorage) to keep you signed in and to remember your saved properties, saved searches and comparisons. We do not use third-party advertising trackers.'
+            'بنحفظ الاسم ورقم الموبايل والملاحظات والتاريخ والوقت اللي تطلبهم، والاستفسار بيوصل لصاحب الإعلان عشان يرد عليك.',
+            'We store the name, mobile number, notes and the date and time you request, and the inquiry reaches the listing owner so they can reply to you.'
           )}
         </p>
       </Block>
 
-      <Block title={t('اللي مش بنعمله', 'What we do not do')}>
+      <Block title={t('عدّاد الزيارات', 'Visit counting')}>
         <p>
           {t(
-            'مش بنبيع بياناتك ولا بنشاركها مع شركات دعاية أو وسطاء. بنشارك بيانات التواصل بتاعت إعلانك مع اللي بيتواصل معاك بخصوص الإعلان ده بس.',
-            'We do not sell your data or share it with advertisers or brokers. The contact details on your listing are shown to people who inquire about that listing.'
+            'بنحسب عدد زوار الموقع بمعرّف عشوائي بيتخزن في متصفحك مع مسار الصفحة اللي فتحتها، عشان نعرف أي صفحة بيتفتح أكتر. مفيش اسم ولا إيميل ولا رقم IP في العدّاد، والسجلات دي بتتمسح بعد 90 يوم.',
+            'We count visits with a random identifier stored in your browser together with the path of the page you opened, so we can see which pages get used. No name, email or IP address is stored in that counter, and those records are deleted after 90 days.'
           )}
         </p>
       </Block>
 
-      <Block title={t('مدة الاحتفاظ وحقوقك', 'How long we keep it, and your rights')}>
+      <Block title={t('اللي مش موجود على الموقع', 'What the site does not use')}>
         <p>
           {t(
-            'بنسيب بيانات الحساب والإعلان لحد ما تطلب حذفهم أو تحذف الإعلان بنفسك. تقدر في أي وقت تطلب نسخة من بياناتك أو حذف حسابك وإعلاناتك، وبننفذ الطلب خلال مدة معقولة.',
-            'Account and listing data stays until you ask for it to be deleted or delete the listing yourself. You can ask for a copy of your data or for your account and listings to be deleted at any time, and we act on it within a reasonable period.'
+            'مفيش Google Analytics ولا بيكسل فيسبوك ولا أي أداة تتبع إعلانية. ومفيش إعلانات مدفوعة، ومبنبيعش بياناتك ولا بنشاركها مع شركات دعاية.',
+            'There is no Google Analytics, no Facebook pixel and no advertising tracker of any kind. There are no paid ads on the site, and we do not sell your data or share it with advertising companies.'
+          )}
+        </p>
+      </Block>
+
+      <Block title={t('فين البيانات بتتحفظ', 'Where the data lives')}>
+        <p>
+          {t(
+            'قاعدة البيانات والصور وجلسات الدخول على Supabase، والموقع مستضاف على Vercel. أزرار الواتساب والاتصال بتفتح تطبيقك مباشرة ومش بتبعت للمنصة أي حاجة عن المكالمة.',
+            'The database, photos and sign-in sessions are held on Supabase, and the site is hosted on Vercel. The WhatsApp and call buttons open your own app directly; nothing about that call is sent to the platform.'
+          )}
+        </p>
+      </Block>
+
+      <Block title={t('اللي بيتحفظ في متصفحك', 'What is kept in your browser')}>
+        <p>
+          {t(
+            'جلسة الدخول، اللغة، المفضلة، البحث المحفوظ، قائمة المقارنة، ومعرّف الزائر. تقدر تمسحهم في أي وقت من إعدادات المتصفح، وده مش بيمسح حسابك.',
+            'Your sign-in session, language, saved properties, saved searches, comparison list and the visitor identifier. You can clear them from your browser settings at any time; doing so does not delete your account.'
+          )}
+        </p>
+      </Block>
+
+      <Block title={t('مدة الاحتفاظ', 'How long it is kept')}>
+        <p>
+          {t(
+            'الإعلان بينتهي بعد 3 شهور من نشره. سجلات الزيارات بتتمسح بعد 90 يوم. بيانات الحساب والإعلانات والاستفسارات بتفضل لحد ما تطلب حذفها.',
+            'A listing expires three months after it is published. Visit records are deleted after 90 days. Account details, listings and inquiries stay until you ask for them to be deleted.'
+          )}
+        </p>
+      </Block>
+
+      <Block title={t('حقوقك', 'Your rights')}>
+        <p>
+          {t(
+            'تقدر تطلب نسخة من بياناتك أو حذف حسابك وإعلاناتك، وابعت الطلب من البريد المسجل عندنا. مفيش زرار لحذف الحساب من الموقع لحد الآن، فالطلب بيتم على البريد وبنمسح البيانات.',
+            'You can ask for a copy of your data or for your account and listings to be deleted by writing from the email address registered with us. There is no delete-account button on the site yet, so the request is handled by email and the data is removed.'
           )}
         </p>
       </Block>
@@ -139,8 +155,8 @@ export function Privacy() {
       <Block title={t('تغييرات على الصفحة', 'Changes to this page')}>
         <p>
           {t(
-            'لو غيرنا حاجة هنا، بنحدّث تاريخ آخر تعديل اللي فوق. استمرارك في استخدام الموقع بعد التحديث معناه إنك موافق على النسخة الجديدة.',
-            'If anything here changes we update the date at the top. Continuing to use the site after an update means you accept the new version.'
+            'لو اتغير حاجة هنا، بنحدّث تاريخ آخر تعديل اللي فوق.',
+            'If anything here changes, the date at the top is updated.'
           )}
         </p>
       </Block>
