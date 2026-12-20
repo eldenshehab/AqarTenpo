@@ -366,8 +366,16 @@ export function Footer() {
           AqarTenpo
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-2 border-t border-slate-100 py-6 text-[11px] text-slate-400 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 py-6 text-[11px] text-slate-400 sm:flex-row">
           <p>© 2026 {t('عقار تينبو. جميع الحقوق محفوظة.', 'AqarTenpo. All rights reserved.')}</p>
+          <div className="flex items-center gap-4">
+            <a href="/privacy" onClick={e => { e.preventDefault(); go('/privacy'); }} className="font-bold text-slate-500 hover:text-blue-600">
+              {t('سياسة الخصوصية', 'Privacy policy')}
+            </a>
+            <a href="/terms" onClick={e => { e.preventDefault(); go('/terms'); }} className="font-bold text-slate-500 hover:text-blue-600">
+              {t('شروط الاستخدام', 'Terms of use')}
+            </a>
+          </div>
           <p>{t('مصر · الخليج · العالم', 'Egypt · Gulf · World')}</p>
         </div>
       </div>
