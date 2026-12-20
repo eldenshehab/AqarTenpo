@@ -23,7 +23,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { useApp } from '../store';
 import { imgUrl } from '../utils/images';
-import { PLATFORM_PHONE, PLATFORM_PHONE_DISPLAY, isManaged, isOwnerOf, isRealPhone } from '../config';
+import { PLATFORM_PHONE, PLATFORM_PHONE_DISPLAY, isManaged, isOwnerOf, isRealPhone, isSample } from '../config';
 import { fmt, type Property } from '../data';
 import { TAXONOMY, currencyOf, listingCategory, listingSubtype } from '../catalog';
 import { TrustBadges, ReportButton } from '../components/TrustBar';
@@ -672,6 +672,15 @@ export function PropertyDetail({ id }: { id: string }) {
           </span>
         )}
       </div>
+
+      {isSample(p) && (
+        <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-bold leading-6 text-amber-900">
+          {t(
+            'إعلان نموذجي: البيانات والأسعار هنا للتوضيح على المنصة، ومش عرض بيع أو إيجار حقيقي.',
+            'Sample listing: the details and prices here illustrate how the platform works and are not a real offer to sell or rent.'
+          )}
+        </div>
+      )}
 
       {tab === 'photos' || !has3D ? (
         <div>

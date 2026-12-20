@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useApp } from '../store';
 import { fmt, TYPES, type Property } from '../data';
 import { currencyOf } from '../catalog';
-import { CONTACT_EMAIL, PLATFORM_PHONE, PLATFORM_PHONE_DISPLAY, PLATFORM_PHONE_READY } from '../config';
+import { CONTACT_EMAIL, PLATFORM_PHONE, PLATFORM_PHONE_DISPLAY, PLATFORM_PHONE_READY, isSample } from '../config';
 import { BrandMark } from './BrandMark';
 import { imgUrl } from '../utils/images';
 
@@ -59,6 +59,11 @@ export function PropertyCard({ p, onHover, className = '' }: { p: Property; onHo
             <span className={`rounded-full px-3 py-1 text-[11px] font-extrabold backdrop-blur ${p.assignment ? 'bg-blue-600 text-white' : 'bg-white/90 text-slate-900'}`}>
               {kindLabel} · {typeLabel}
             </span>
+            {isSample(p) && (
+              <span className="rounded-full bg-amber-500 px-2 py-1 text-[10px] font-black text-white shadow-sm" title={t('إعلان نموذجي للتوضيح، وليس عرضاً حقيقياً', 'Sample listing for illustration, not a real offer')}>
+                {t('نموذج', 'Sample')}
+              </span>
+            )}
             {!!p.projectDrawings?.length && <span className="rounded-full bg-slate-950 px-2 py-1 text-[10px] font-black text-white backdrop-blur">3D</span>}
           </span>
           <div className="flex gap-1.5">
