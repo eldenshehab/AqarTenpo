@@ -188,7 +188,7 @@ export function Navbar() {
             <details className="relative">
               <summary className="cursor-pointer list-none rounded-full px-3.5 py-2 text-[13px] font-bold text-slate-600 hover:bg-slate-100">{t('المنصة', 'Platform')}</summary>
               <div className="absolute end-0 top-11 z-50 w-52 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-slate-200">
-                {[['/areas', t('المناطق', 'Areas')], ['/assignments', t('التنازل', 'Assignments')], ['/brokers', t('الوسطاء', 'Brokers')], ['/network', t('تعاون الوسطاء', 'Broker network')], ['/alerts', t('التنبيهات', 'Alerts')], ['/desk', t('مكتب الوسيط', 'Broker desk')], ['/sell', t('أضف عقارك', 'List property')], ['/my-listings', t('إعلاناتي', 'My ads')], ['/favorites', t('المفضلة', 'Saved')], ...(user?.role === 'admin' ? [['/admin', t('لوحة التحكم', 'Admin panel')]] : [])].map(([h, l]) => <button key={h} onClick={() => go(h)} className="block w-full rounded-xl px-3 py-2 text-start text-xs font-bold text-slate-700 hover:bg-slate-50">{l}</button>)}
+                {[['/areas', t('المناطق', 'Areas')], ['/about', t('من نحن', 'About')], ['/assignments', t('التنازل', 'Assignments')], ['/brokers', t('الوسطاء', 'Brokers')], ['/network', t('تعاون الوسطاء', 'Broker network')], ['/alerts', t('التنبيهات', 'Alerts')], ['/desk', t('مكتب الوسيط', 'Broker desk')], ['/sell', t('أضف عقارك', 'List property')], ['/my-listings', t('إعلاناتي', 'My ads')], ['/favorites', t('المفضلة', 'Saved')], ...(user?.role === 'admin' ? [['/admin', t('لوحة التحكم', 'Admin panel')]] : [])].map(([h, l]) => <button key={h} onClick={() => go(h)} className="block w-full rounded-xl px-3 py-2 text-start text-xs font-bold text-slate-700 hover:bg-slate-50">{l}</button>)}
               </div>
             </details>
           </nav>
@@ -374,6 +374,9 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 py-6 text-[11px] text-slate-400 sm:flex-row">
           <p>© 2026 {t('عقار تينبو. جميع الحقوق محفوظة.', 'AqarTenpo. All rights reserved.')}</p>
           <div className="flex items-center gap-4">
+            <a href="/about" onClick={e => { e.preventDefault(); go('/about'); }} className="font-bold text-slate-500 hover:text-blue-600">
+              {t('من نحن', 'About')}
+            </a>
             <a href="/privacy" onClick={e => { e.preventDefault(); go('/privacy'); }} className="font-bold text-slate-500 hover:text-blue-600">
               {t('سياسة الخصوصية', 'Privacy policy')}
             </a>

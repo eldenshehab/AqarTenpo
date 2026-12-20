@@ -14,6 +14,7 @@ const Admin = lazy(() => import('./views/Admin'));
 const Status = lazy(() => import('./views/Status'));
 const Privacy = lazy(() => import('./views/Legal').then(m => ({ default: m.Privacy })));
 const Terms = lazy(() => import('./views/Legal').then(m => ({ default: m.Terms })));
+const About = lazy(() => import('./views/About').then(m => ({ default: m.About })));
 import { CloudBanner } from './components/CloudBanner';
 import { AuthNotice } from './components/AuthNotice';
 
@@ -59,6 +60,7 @@ function Router() {
   if (path === '/status') return <Status />;
   if (path === '/privacy') return <Privacy />;
   if (path === '/terms') return <Terms />;
+  if (path === '/about') return <About />;
   return <Home />;
 }
 
