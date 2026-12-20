@@ -18,7 +18,7 @@ export const isRealPhone = (phone?: string) => {
 export const CONTACT_EMAIL = String(import.meta.env.VITE_CONTACT_EMAIL || 'info@aqartenpo.com').trim();
 
 /* إعلان نموذجي: الإعلانات المرفقة مع الموقع معرّفاتها أرقام قصيرة، وإعلانات الداتابيز UUID. */
-export const isSample = (p: Pick<Property, 'id'>) => /^\d{1,4}$/.test(String(p.id));
+export const isSample = (p: Pick<Property, 'id'>) => /^(\d{1,4}|x\d+)$/.test(String(p.id));
 
 /* Managed listings: AqarTenpo publishes them and talks to buyers. The owner's number stays
    private and only the admin can read it. Every other listing shows its owner's number. */

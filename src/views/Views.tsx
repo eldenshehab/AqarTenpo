@@ -633,8 +633,8 @@ export function PropertyDetail({ id }: { id: string }) {
      صاحبه → رقم المنصة كمان. إعلان ببيانات عرض (رقم وهمي 2010000000xx) → مفيش تواصل خالص. */
   const ownerPhone = String(p.phone || '').replace(/\D/g, '');
   /* إعلانات العرض عندها أرقام 2010000000xx ومعرّفات رقمية قصيرة؛ إعلانات الداتابيز معرّفاتها UUID */
-  const demoPhone = /^2010000000\d{2}$/.test(ownerPhone) && /^\d{1,4}$/.test(String(p.id));
-  const contactPhone = managed ? PLATFORM_PHONE : demoPhone ? '' : isRealPhone(ownerPhone) ? ownerPhone : PLATFORM_PHONE;
+  /* الإعلانات النموذجية مالهاش تواصل خالص: أرقامها وأصحابها مش حقيقيين. */
+  const contactPhone = managed ? PLATFORM_PHONE : isSample(p) ? '' : isRealPhone(ownerPhone) ? ownerPhone : PLATFORM_PHONE;
   const contactReady = isRealPhone(contactPhone);
   const similar = listings.filter(x => x.type === p.type && x.id !== p.id && !x.assignment).slice(0, 3);
   const loc = p.locationArea || (lang === 'ar' ? p.city : p.cityEn);
@@ -781,7 +781,9 @@ export function PropertyDetail({ id }: { id: string }) {
             <div className="space-y-2.5">
               {!contactReady && (
                 <p className="rounded-2xl bg-slate-50 px-4 py-3 text-xs font-bold leading-5 text-slate-500 ring-1 ring-slate-200">
-                  {t('التواصل على هذا الإعلان غير متاح حالياً.', 'Contact is not available on this listing right now.')}
+                  {isSample(p)
+                    ? t('إعلان نموذجي للتوضيح، ومفيش تواصل عليه.', 'A sample listing for illustration, with no contact.')
+                    : t('التواصل على هذا الإعلان غير متاح حالياً.', 'Contact is not available on this listing right now.')}
                 </p>
               )}
               {contactReady && (phoneShown || isOwner || isAdmin) && (
