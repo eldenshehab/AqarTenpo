@@ -5,6 +5,28 @@ import { EXTRA_LISTINGS, findDuplicate, present } from './catalog';
 import { ADMIN_EMAIL, OAUTH_RETURN_KEY, isSupabaseConfigured, oauthReturnError, siteUrl, supabase } from './lib/supabase';
 import { isManaged } from './config';
 import { trackVisit } from './lib/analytics';
+/* Resize before upload: a 4 MB phone photo becomes ~250 KB, which matters on
+   capped mobile plans. Falls back to the original file if anything fails. */
+async function compressImage(file: Blob, maxEdge = 1600, quality = 0.82): Promise<Blob> {
+  if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+    const w = Math.max(1, Math.round(bitmap.width * scale));
+    const h = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    if ('close' in bitmap) bitmap.close();
+    const out = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+    if (!out || out.size >= file.size) return file;
+    return out;
+  } catch {
+    return file;
+  }
+}
 
 export type Lang = 'ar' | 'en';
 export type AccountType = 'individual' | 'company' | 'broker';
@@ -443,6 +465,7 @@ export const api = {
     return true;
   },
 
+
   uploadMedia: async (file: Blob, user: User, folder = 'properties') => {
     if (!isSupabaseConfigured || !supabase) return null;
     const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
@@ -454,12 +477,13 @@ export const api = {
     }
     if (!file.size) throw new Error('UPLOAD_EMPTY_FILE');
     if (file.size > 10 * 1024 * 1024) throw new Error('UPLOAD_TOO_LARGE');
+    const payload = await compressImage(file);
 
     const safeFolder = folder.replace(/[^a-z0-9_-]/gi, '-').slice(0, 60) || 'properties';
     const path = `${user.id}/${safeFolder}/${crypto.randomUUID()}.jpg`;
     try {
-      const result = await supabase.storage.from('property-media').upload(path, file, {
-        contentType: file.type || 'image/jpeg',
+      const result = await supabase.storage.from('property-media').upload(path, payload, {
+        contentType: payload.type || 'image/jpeg',
         cacheControl: '31536000',
         upsert: false,
       });

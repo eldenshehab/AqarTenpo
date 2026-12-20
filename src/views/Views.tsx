@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useApp } from '../store';
+import { imgUrl } from '../utils/images';
 import { PLATFORM_PHONE, PLATFORM_PHONE_DISPLAY, isManaged, isOwnerOf, isRealPhone } from '../config';
 import { fmt, type Property } from '../data';
 import { TAXONOMY, currencyOf, listingCategory, listingSubtype } from '../catalog';
@@ -227,16 +228,16 @@ export function Home() {
           <div className="relative hidden h-[580px] lg:block">
             <div className="absolute inset-0 grid grid-cols-5 grid-rows-6 gap-3">
               <div className="col-start-1 col-end-4 row-start-1 row-end-5 overflow-hidden rounded-[32px]">
-                <PropertyImage src={photos[0]} alt="" className="h-full w-full" />
+                <PropertyImage src={photos[0]} alt="" width={900} className="h-full w-full" />
               </div>
               <div className="col-start-4 col-end-6 row-start-1 row-end-4 overflow-hidden rounded-[28px]">
-                <PropertyImage src={photos[1]} alt="" className="h-full w-full" />
+                <PropertyImage src={photos[1]} alt="" width={560} className="h-full w-full" />
               </div>
               <div className="col-start-4 col-end-6 row-start-4 row-end-7 overflow-hidden rounded-[28px]">
-                <PropertyImage src={photos[2]} alt="" className="h-full w-full" />
+                <PropertyImage src={photos[2]} alt="" width={560} className="h-full w-full" />
               </div>
               <div className="col-start-1 col-end-4 row-start-5 row-end-7 overflow-hidden rounded-[28px]">
-                <PropertyImage src={photos[3]} alt="" className="h-full w-full" />
+                <PropertyImage src={photos[3]} alt="" width={560} className="h-full w-full" />
               </div>
             </div>
 
@@ -331,7 +332,7 @@ export function Home() {
               </div>
             </div>
             <div className="relative min-h-72">
-              <img src={asg.images[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={imgUrl(asg.images[0], 900)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute bottom-5 start-5 end-5 flex items-center justify-between gap-3 rounded-2xl bg-white/95 p-4 shadow-xl backdrop-blur">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-extrabold text-slate-950">{lang === 'ar' ? asg.title : asg.titleEn}</p>
@@ -674,7 +675,7 @@ export function PropertyDetail({ id }: { id: string }) {
 
       {tab === 'photos' || !has3D ? (
         <div>
-          <PropertyImage key={img} src={p.images[img] || p.images[0]} alt={p.title} className="fade-in h-[340px] w-full rounded-[32px] ring-1 ring-slate-200 md:h-[500px]" />
+          <PropertyImage key={img} src={p.images[img] || p.images[0]} alt={p.title} width={1000} className="fade-in h-[340px] w-full rounded-[32px] ring-1 ring-slate-200 md:h-[500px]" />
           {p.images.length > 1 && (
             <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
               {p.images.map((s, i) => (

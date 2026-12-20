@@ -100,7 +100,7 @@ export const POPULAR_LOCATIONS: LocationSuggestion[] = [
   { id: 'loc-20', nameAr: 'المهندسين - شارع جامعة الدول العربية', nameEn: 'Gameat El Dowal - Mohandessin', cityAr: 'الجيزة', cityEn: 'Giza', keywords: ['مهن', 'مهندسين', 'جامعة الدول', 'mohandessin'] },
 ];
 
-const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=70`;
+const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=60`;
 const IMG = {
   villa: [u('photo-1613490493576-7fde63acd811'), u('photo-1600596542815-ffad4c1539a9'), u('photo-1600585154340-be6161a56a0c'), u('photo-1600607687939-ce8a6c25118c')],
   apartment: [u('photo-1502672260266-1c1ef2d93688'), u('photo-1522708323590-d24dbb6b0267'), u('photo-1560448204-e02f11c3d0e2'), u('photo-1493809842364-78817add7ffb')],

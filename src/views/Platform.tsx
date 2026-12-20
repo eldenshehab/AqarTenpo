@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Bell, Building2, Handshake, MapPinned, MessageSquareText, Scale, Search, ShieldCheck, Sparkles, TrendingDown, Users } from 'lucide-react';
 import { useApp } from '../store';
+import { imgUrl } from '../utils/images';
 import { fmt } from '../data';
 import { AREAS, BROKERS, currencyOf, listingCategory, listingSubtype, marketRows, matchesParsed, parseRequest, TAXONOMY, type ParsedRequest } from '../catalog';
 import { addLead, readBox, writeBox, useBox, type CollabPost, type Lead, type SavedSearch } from '../localbox';
@@ -29,7 +30,7 @@ export function MarketCenter() {
 
 export function AreaIndex() {
   const { t, go } = useApp();
-  return <Page kicker={t('اكتشف المنطقة', 'Discover the area')} title={t('ابدأ بالتجمع وأكتوبر', 'Start with New Cairo and October')}><div className="mt-6 grid gap-4 md:grid-cols-2">{AREAS.map(a => <button key={a.slug} onClick={() => go('/area/' + a.slug)} className="overflow-hidden rounded-[28px] bg-white text-start ring-1 ring-slate-200"><img src={a.cover} alt="" className="h-52 w-full object-cover" /><div className="p-5"><h2 className="text-2xl font-black">{t(a.nameAr, a.nameEn)}</h2><p className="mt-2 text-sm leading-6 text-slate-500">{a.about}</p></div></button>)}</div></Page>;
+  return <Page kicker={t('اكتشف المنطقة', 'Discover the area')} title={t('ابدأ بالتجمع وأكتوبر', 'Start with New Cairo and October')}><div className="mt-6 grid gap-4 md:grid-cols-2">{AREAS.map(a => <button key={a.slug} onClick={() => go('/area/' + a.slug)} className="overflow-hidden rounded-[28px] bg-white text-start ring-1 ring-slate-200"><img src={imgUrl(a.cover, 560)} alt="" loading="lazy" decoding="async" className="h-52 w-full object-cover" /><div className="p-5"><h2 className="text-2xl font-black">{t(a.nameAr, a.nameEn)}</h2><p className="mt-2 text-sm leading-6 text-slate-500">{a.about}</p></div></button>)}</div></Page>;
 }
 
 export function AreaPage({ slug }: { slug: string }) {
@@ -41,7 +42,7 @@ export function AreaPage({ slug }: { slug: string }) {
   const avg = sale.length ? sale.reduce((s, p) => s + p.price / p.area, 0) / sale.length : 0;
   return (
     <div className="pb-20 pt-24 text-slate-800">
-      <div className="relative h-72 overflow-hidden"><img src={area.cover} alt="" className="h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent" /><div className="absolute bottom-6 mx-auto w-full max-w-7xl px-4 text-white"><p className="text-xs font-bold">{t('دليل منطقة', 'Area guide')}</p><h1 className="text-4xl font-black">{t(area.nameAr, area.nameEn)}</h1></div></div>
+      <div className="relative h-72 overflow-hidden"><img src={imgUrl(area.cover, 1200)} alt="" className="h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent" /><div className="absolute bottom-6 mx-auto w-full max-w-7xl px-4 text-white"><p className="text-xs font-bold">{t('دليل منطقة', 'Area guide')}</p><h1 className="text-4xl font-black">{t(area.nameAr, area.nameEn)}</h1></div></div>
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 lg:grid-cols-[1fr_320px]">
         <div className="space-y-5">
           <p className="text-sm leading-7 text-slate-600">{area.about}</p>
@@ -78,7 +79,7 @@ export function Assistant() {
 
 export function Brokers() {
   const { t, go, listings } = useApp();
-  return <Page kicker={t('الوسطاء', 'Brokers')} title={t('صفحة احترافية لكل وسيط', 'A professional page for every broker')}><div className="mt-6 grid gap-4 md:grid-cols-3">{BROKERS.map(b => <button key={b.id} onClick={() => go('/broker/' + b.id)} className="rounded-[28px] bg-white p-5 text-start ring-1 ring-slate-200"><img src={b.photo} alt="" className="h-28 w-full rounded-2xl object-cover" /><p className="mt-3 text-lg font-black">{t(b.name, b.nameEn)}</p><p className="text-xs text-slate-500">{b.office} · {b.city}</p><p className="mt-2 text-xs font-bold text-blue-700">{listings.filter(p => p.brokerId === b.id).length} {t('إعلانات', 'listings')}</p></button>)}</div><p className="mt-4 text-xs text-slate-500">{t('أدوات المتابعة المتقدمة وإدارة العملاء مرشحة لاشتراك مهني مدفوع لاحقاً، وليست مفعلة كخدمة مدفوعة الآن.', 'Advanced lead tools are planned as a future paid professional subscription and are not a paid service today.')}</p></Page>;
+  return <Page kicker={t('الوسطاء', 'Brokers')} title={t('صفحة احترافية لكل وسيط', 'A professional page for every broker')}><div className="mt-6 grid gap-4 md:grid-cols-3">{BROKERS.map(b => <button key={b.id} onClick={() => go('/broker/' + b.id)} className="rounded-[28px] bg-white p-5 text-start ring-1 ring-slate-200"><img src={imgUrl(b.photo, 400)} alt="" loading="lazy" decoding="async" className="h-28 w-full rounded-2xl object-cover" /><p className="mt-3 text-lg font-black">{t(b.name, b.nameEn)}</p><p className="text-xs text-slate-500">{b.office} · {b.city}</p><p className="mt-2 text-xs font-bold text-blue-700">{listings.filter(p => p.brokerId === b.id).length} {t('إعلانات', 'listings')}</p></button>)}</div><p className="mt-4 text-xs text-slate-500">{t('أدوات المتابعة المتقدمة وإدارة العملاء مرشحة لاشتراك مهني مدفوع لاحقاً، وليست مفعلة كخدمة مدفوعة الآن.', 'Advanced lead tools are planned as a future paid professional subscription and are not a paid service today.')}</p></Page>;
 }
 
 export function BrokerPage({ id }: { id: string }) {
@@ -87,7 +88,7 @@ export function BrokerPage({ id }: { id: string }) {
   const owned = listings.filter(p => p.brokerId === id || (user?.id === id && p.ownerId === id));
   if (!b && id !== user?.id) return <Page kicker="" title={t('الوسيط غير موجود', 'Broker not found')}><span /></Page>;
   const name = b ? t(b.name, b.nameEn) : user?.name || '';
-  return <Page kicker={t('ملف وسيط', 'Broker profile')} title={name}><div className="mt-4 grid gap-4 lg:grid-cols-[300px_1fr]"><div className="rounded-3xl bg-white p-5 ring-1 ring-slate-200">{b && <img src={b.photo} alt="" className="h-40 w-full rounded-2xl object-cover" />}<p className="mt-3 font-black">{b?.office || user?.office}</p><p className="text-sm text-slate-500">{b?.bio || user?.bio}</p><p className="mt-2 text-xs" dir="ltr">{b?.phone}</p><p className="text-xs text-slate-500">{t('رخصة', 'License')}: {b?.license || user?.license}</p></div><div className="grid gap-4 md:grid-cols-2">{owned.map(p => <PropertyCard key={p.id} p={p} />)}</div></div></Page>;
+  return <Page kicker={t('ملف وسيط', 'Broker profile')} title={name}><div className="mt-4 grid gap-4 lg:grid-cols-[300px_1fr]"><div className="rounded-3xl bg-white p-5 ring-1 ring-slate-200">{b && <img src={imgUrl(b.photo, 500)} alt="" loading="lazy" decoding="async" className="h-40 w-full rounded-2xl object-cover" />}<p className="mt-3 font-black">{b?.office || user?.office}</p><p className="text-sm text-slate-500">{b?.bio || user?.bio}</p><p className="mt-2 text-xs" dir="ltr">{b?.phone}</p><p className="text-xs text-slate-500">{t('رخصة', 'License')}: {b?.license || user?.license}</p></div><div className="grid gap-4 md:grid-cols-2">{owned.map(p => <PropertyCard key={p.id} p={p} />)}</div></div></Page>;
 }
 
 export function Network() {

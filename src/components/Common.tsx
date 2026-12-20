@@ -5,11 +5,12 @@ import { fmt, TYPES, type Property } from '../data';
 import { currencyOf } from '../catalog';
 import { CONTACT_EMAIL, PLATFORM_PHONE, PLATFORM_PHONE_DISPLAY, PLATFORM_PHONE_READY } from '../config';
 import { BrandMark } from './BrandMark';
+import { imgUrl } from '../utils/images';
 
-export function PropertyImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+export function PropertyImage({ src, alt, className = '', width = 520 }: { src: string; alt: string; className?: string; width?: number }) {
   return (
     <div className={`img-zoom relative overflow-hidden bg-slate-100 ${className}`}>
-      <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+      <img src={imgUrl(src, width)} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       <span className="pointer-events-none absolute bottom-3 end-3 rounded-md bg-white/85 px-2 py-0.5 text-[10px] font-bold text-slate-700 backdrop-blur-sm">
         عقار تينبو | AqarTenpo
       </span>
