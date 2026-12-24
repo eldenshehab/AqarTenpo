@@ -231,8 +231,8 @@ export function Terms() {
           </li>
           <li>
             {t(
-              'ممنوع نشر إعلان وهمي أو مكرر أو صور مش بتاعتك، والمنصة بتراجع الإعلانات قبل النشر وبتشيل أي إعلان مخالف.',
-              'Fake, duplicate or misappropriated listings are not allowed. Listings are reviewed before publishing and any listing that breaks these rules is removed.'
+              'ممنوع نشر إعلان وهمي أو مكرر أو صور مش بتاعتك. المنصة بتشيل أي إعلان مخالف، وإعلانات الوساطة والتنازل اللي المنصة بتديرها بتتراجع مستنداتها قبل النشر.',
+              'Fake, duplicate or misappropriated listings are not allowed. The platform removes any listing that breaks these rules, and listings it manages (brokerage and assignments) have their documents reviewed before publishing.'
             )}
           </li>
           <li>
@@ -247,8 +247,8 @@ export function Terms() {
       <Block title={t('حدود المسؤولية', 'Limits of responsibility')}>
         <p>
           {t(
-            'المنصة بتراجع الإعلانات لكنها مش بتضمن دقة كل بيان كتبه المعلن، ولا بتضمن إتمام أي صفقة. بنعمل اللي نقدر عليه عشان الموقع يشتغل صح، ومفيش ضمان إنه هيشتغل من غير توقف.',
-            'Listings are reviewed, but the platform does not guarantee the accuracy of every detail an advertiser writes and does not guarantee that any deal completes. We do our best to keep the site working, with no guarantee of uninterrupted service.'
+            'المنصة بتشيل الإعلانات المخالفة اللي بتوصلها، لكنها مش بتضمن دقة كل بيان كتبه المعلن، ولا بتضمن إتمام أي صفقة. بنعمل اللي نقدر عليه عشان الموقع يشتغل صح، ومفيش ضمان إنه هيشتغل من غير توقف.',
+            'The platform removes listings that break the rules, but it does not guarantee the accuracy of every detail an advertiser writes and does not guarantee that any deal completes. We do our best to keep the site working, with no guarantee of uninterrupted service.'
           )}
         </p>
       </Block>

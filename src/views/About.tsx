@@ -8,7 +8,7 @@ export function About() {
   const what: [string, string][] = [
     [
       t('إعلانات أصحاب العقارات', 'Listings from owners'),
-      t('أي حد عنده عقار للبيع أو للإيجار ينشره مجاناً لمدة 3 شهور، والإعلان بيتراجع قبل ما يظهر على الموقع.', 'Anyone with a property to sell or rent publishes it free for three months, and every listing is reviewed before it appears.')
+      t('أي حد عنده عقار للبيع أو للإيجار ينشره مجاناً لمدة 3 شهور، والإعلان بيظهر باسم صاحبه ورقمه.', 'Anyone with a property to sell or rent publishes it free for three months, and the listing appears under the owner\u2019s own name and number.')
     ],
     [
       t('سوق التنازل عن العقود', 'Contract assignments'),
@@ -47,7 +47,7 @@ export function About() {
         <h2 className="text-base font-black text-slate-950">{t('مين بيشغّل المنصة', 'Who runs it')}</h2>
         <p className="mt-2 text-sm leading-7 text-slate-600">
           {t(
-            'المنصة بيشغّلها محمد شهاب من الإسكندرية، مصر. هو اللي بيرد على الأرقام والبريد اللي تحت، وهو المسؤول عن مراجعة الإعلانات والرد على الاستفسارات.',
+            'المنصة بيشغّلها محمد شهاب من الإسكندرية، مصر. هو اللي بيرد على الأرقام والبريد اللي تحت، وهو المسؤول عن الإعلانات اللي المنصة بتديرها والرد على الاستفسارات.',
             'The platform is run by Mohamed Shehab from Alexandria, Egypt. He answers the phone number and email below, and he is the one who reviews listings and replies to inquiries.'
           )}
         </p>
@@ -74,8 +74,8 @@ export function About() {
           </li>
           <li>
             {t(
-              'كل إعلان جديد بيتراجع قبل نشره، وأي إعلان مخالف بيتشال.',
-              'Every new listing is reviewed before it is published, and anything that breaks the rules is removed.'
+              'إعلانات الوساطة والتنازل اللي المنصة بتديرها بتتراجع مستنداتها قبل النشر، وأي إعلان مخالف بيتشال.',
+              'Listings the platform manages (brokerage and assignments) have their documents reviewed before publishing, and anything that breaks the rules is removed.'
             )}
           </li>
           <li>
